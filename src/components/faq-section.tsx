@@ -7,10 +7,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { faqs } from "@/lib/data";
+import { faqSchema } from "@/lib/seo";
 
 export function FAQSection() {
   return (
     <section className="bg-white py-24">
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }}
+      />
       <div className="section-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <SectionHeading
@@ -25,7 +31,7 @@ export function FAQSection() {
             {faqs.map((faq, index) => (
               <AccordionItem key={faq.question} value={`item-${index}`}>
                 <AccordionTrigger>{faq.question}</AccordionTrigger>
-                <AccordionContent>{faq.answer}</AccordionContent>
+                <AccordionContent forceMount>{faq.answer}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

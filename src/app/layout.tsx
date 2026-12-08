@@ -6,7 +6,7 @@ import { Navbar } from "@/components/navbar";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { assetPath } from "@/lib/assets";
-import { organizationSchema, siteConfig } from "@/lib/seo";
+import { organizationSchema, siteConfig, websiteSchema } from "@/lib/seo";
 
 import "./globals.css";
 
@@ -50,7 +50,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([organizationSchema(), websiteSchema()]),
+          }}
         />
         <SmoothScroll />
         <ScrollProgress />

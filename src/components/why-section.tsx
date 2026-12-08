@@ -13,7 +13,7 @@ export function WhySection() {
         <Reveal>
           <div className="relative min-h-[520px] overflow-hidden rounded-xl border border-white/80 bg-white shadow-2xl shadow-blue-900/10">
             <Image
-              src={assetPath("/images/clinic-waiting-room.jpg")}
+              src={assetPath("/images/clinic-waiting-room.webp")}
               alt="Bright, modern clinic waiting room"
               fill
               className="object-cover object-center"

@@ -6,6 +6,7 @@ import { FAQSection } from "@/components/faq-section";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { servicePageContent } from "@/lib/data";
+import { serviceSchema } from "@/lib/seo";
 
 type ServiceSlug = keyof typeof servicePageContent;
 
@@ -14,6 +15,11 @@ export function ServiceLanding({ slug }: { slug: ServiceSlug }) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema(slug)) }}
+      />
       <section className="mesh-bg pb-20 pt-32 sm:pt-40">
         <div className="section-shell grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal>

@@ -38,6 +38,7 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /sevefold-showcase
+          STATIC_EXPORT: "true"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

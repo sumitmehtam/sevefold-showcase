@@ -41,6 +41,13 @@ export function HeroSection() {
         ease: "power3.out",
       });
 
+    }, rootRef);
+
+    // The endless float repaints the shadowed cards every frame, which
+    // blocks the main thread on phones. Run it only on large screens
+    // for people who have not asked for reduced motion.
+    const mm = gsap.matchMedia(rootRef);
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.to(".hero-float-card", {
         y: -10,
         duration: 2.8,
@@ -49,9 +56,12 @@ export function HeroSection() {
         stagger: 0.18,
         ease: "sine.inOut",
       });
-    }, rootRef);
+    });
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   const headlineLines = [
@@ -125,11 +135,11 @@ export function HeroSection() {
                 </div>
                 <div className="relative mt-4 aspect-[1.55] overflow-hidden rounded-md bg-secondary">
                   <Image
-                    src={assetPath("/images/hero/clinic-reception.jpg")}
+                    src={assetPath("/images/hero/clinic-reception.webp")}
                     alt="Modern clinic reception desk"
                     fill
                     className="object-cover object-center"
-                    priority
+                    loading="lazy"
                     sizes="(min-width: 1024px) 180px, 45vw"
                   />
                 </div>
@@ -153,11 +163,11 @@ export function HeroSection() {
 
                 <div className="relative aspect-[0.76] overflow-hidden rounded-md bg-slate-100">
                   <Image
-                    src={assetPath("/images/hero/doctor-patient.jpg")}
+                    src={assetPath("/images/hero/doctor-patient.webp")}
                     alt="Doctor speaking with a patient in a clinic"
                     fill
                     className="object-cover object-[62%_center]"
-                    priority
+                    loading="lazy"
                     sizes="(min-width: 1024px) 240px, 90vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
@@ -196,7 +206,7 @@ export function HeroSection() {
             <div className="hero-float-card order-1 relative overflow-hidden rounded-lg bg-slate-200 shadow-[0_24px_80px_rgba(15,23,42,0.14)] sm:col-span-2 xl:order-none xl:col-span-1">
               <div className="relative h-[520px] w-full sm:h-[560px]">
                 <Image
-                  src={assetPath("/images/hero/clinic-room.jpg")}
+                  src={assetPath("/images/hero/clinic-room.webp")}
                   alt="Bright, modern clinic patient room"
                   fill
                   className="object-cover object-[45%_center]"

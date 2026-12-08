@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { faqs, servicePageContent } from "@/lib/data";
+
 export const siteConfig = {
   name: "RankAndCare",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://rankandcare.com",
@@ -78,10 +80,62 @@ export function organizationSchema() {
       "@type": "Audience",
       audienceType: "Doctors, clinics, hospitals and healthcare practices",
     },
+    image: `${siteConfig.url}/og-image.png`,
+    email: siteConfig.email,
+    ...(siteConfig.linkedinUrl ? { sameAs: [siteConfig.linkedinUrl] } : {}),
     contactPoint: {
       "@type": "ContactPoint",
       email: siteConfig.email,
       contactType: "sales",
+    },
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+  };
+}
+
+export function faqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+export function serviceSchema(slug: keyof typeof servicePageContent) {
+  const service = servicePageContent[slug];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.summary,
+    url: `${siteConfig.url}/${slug}`,
+    serviceType: service.title,
+    areaServed: markets,
+    audience: {
+      "@type": "Audience",
+      audienceType: "Doctors, clinics, hospitals and healthcare practices",
+    },
+    provider: { "@type": "ProfessionalService", name: siteConfig.name, url: siteConfig.url },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${service.title} deliverables`,
+      itemListElement: service.outcomes.map((outcome) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: outcome },
+      })),
     },
   };
 }

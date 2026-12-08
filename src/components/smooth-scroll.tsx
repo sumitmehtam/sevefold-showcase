@@ -5,6 +5,12 @@ import { useEffect } from "react";
 
 export function SmoothScroll() {
   useEffect(() => {
+    // Native scrolling is better on touch screens and for reduced motion,
+    // and skipping Lenis there avoids a requestAnimationFrame loop.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (coarse || reduced) return;
+
     const lenis = new Lenis({
       lerp: 0.08,
       wheelMultiplier: 0.9,

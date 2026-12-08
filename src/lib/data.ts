@@ -115,7 +115,7 @@ export const caseStudies = [
     trafficGrowth: 164,
     keywordGrowth: 118,
     leadGrowth: 72,
-    image: "/images/case-studies/multispecialty-clinic.jpg",
+    image: "/images/case-studies/multispecialty-clinic.webp",
     imageAlt: "Multi-specialty clinic lobby and reception",
   },
   {
@@ -134,7 +134,7 @@ export const caseStudies = [
     trafficGrowth: 96,
     keywordGrowth: 61,
     leadGrowth: 138,
-    image: "/images/case-studies/dental-practice.jpg",
+    image: "/images/case-studies/dental-practice.webp",
     imageAlt: "Modern dental clinic treatment room",
   },
   {
@@ -153,7 +153,7 @@ export const caseStudies = [
     trafficGrowth: 82,
     keywordGrowth: 47,
     leadGrowth: 54,
-    image: "/images/case-studies/cardiology-center.jpg",
+    image: "/images/case-studies/cardiology-center.webp",
     imageAlt: "Clinician holding a heart-shaped stethoscope",
   },
   {
@@ -172,7 +172,7 @@ export const caseStudies = [
     trafficGrowth: 57,
     keywordGrowth: 39,
     leadGrowth: 84,
-    image: "/images/case-studies/dermatology-suite.jpg",
+    image: "/images/case-studies/dermatology-suite.webp",
     imageAlt: "Dermatology consultation in a clinic treatment room",
   },
   {
@@ -191,7 +191,7 @@ export const caseStudies = [
     trafficGrowth: 121,
     keywordGrowth: 86,
     leadGrowth: 64,
-    image: "/images/case-studies/pediatric-clinic.jpg",
+    image: "/images/case-studies/pediatric-clinic.webp",
     imageAlt: "Pediatrician examining a baby with a parent",
   },
 ];
