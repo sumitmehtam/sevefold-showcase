@@ -13,8 +13,8 @@ export function WhySection() {
         <Reveal>
           <div className="relative min-h-[520px] overflow-hidden rounded-xl border border-white/80 bg-white shadow-2xl shadow-blue-900/10">
             <Image
-              src={assetPath("/images/hero-doctor.png")}
-              alt="Healthcare professional reviewing patient growth systems"
+              src={assetPath("/images/clinic-waiting-room.jpg")}
+              alt="Bright, modern clinic waiting room"
               fill
               className="object-cover object-center"
               priority
@@ -43,8 +43,8 @@ export function WhySection() {
         <Reveal delay={0.08}>
           <SectionHeading
             align="left"
-            title="Why Clinics Choose SevenFold"
-            description="We combine healthcare-specific growth strategy with the execution discipline of a SaaS product team."
+            title="Why Clinics Choose RankAndCare"
+            description="We pair healthcare marketing know-how with reliable, hands-on work every month, so you always know what was done and what it achieved."
           />
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {benefits.map((benefit) => (

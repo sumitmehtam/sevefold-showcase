@@ -35,13 +35,13 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="login">
   <div class="card login-card">
-    <div class="brand"><span class="mark">S</span> SEVENFOLD</div>
+    <div class="brand"><span class="mark">R</span> RankAndCare</div>
     <h1>Admin Login</h1>
     <p class="muted">Manage leads, case studies, testimonials, FAQs and uploads.</p>
     <?php if ($error): ?><p class="flash" style="border-color:#fecaca;background:#fef2f2;color:#b91c1c;"><?= e($error) ?></p><?php endif; ?>
     <form class="form" method="post">
       <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-      <label>Email <input type="email" name="email" required value="admin@sevenfold.health"></label>
+      <label>Email <input type="email" name="email" required value="admin@rankandcare.com"></label>
       <label>Password <input type="password" name="password" required placeholder="ChangeMe123!"></label>
       <button type="submit">Login</button>
     </form>

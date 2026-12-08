@@ -36,7 +36,7 @@ export function CaseStudiesSection() {
               align="left"
               className="mx-0 max-w-3xl"
               title="Clinic Case Studies"
-              description="Real healthcare growth stories showing the clinic, the challenge, the system we built and the measurable result."
+              description="Example growth stories showing the clinic, the challenge, the system we build and the kind of result to expect. Clinic names are illustrative."
             />
 
             <div className="flex items-center gap-3">

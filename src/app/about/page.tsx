@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: "SevenFold is a digital growth partner for doctors, clinics and healthcare businesses.",
+  description: "RankAndCare is a digital growth partner for doctors, clinics and healthcare businesses.",
   path: "/about",
 });
 
@@ -19,8 +19,8 @@ export default function AboutPage() {
         <div className="section-shell">
           <Reveal>
             <SectionHeading
-              title="A Healthcare Growth Team Built Like a Product Company"
-              description="SevenFold brings together search strategy, website care, automation architecture and reporting for healthcare businesses that want dependable growth systems."
+              title="A Healthcare Growth Team That Does the Work for You"
+              description="RankAndCare brings together search strategy, website care, patient automation and clear monthly reporting for clinics that want steady, dependable growth."
             />
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

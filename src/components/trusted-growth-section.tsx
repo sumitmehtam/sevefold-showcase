@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import { CountryFlag, type CountryCode } from "@/components/country-flag";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 
-const markets = ["US", "UK", "CA", "AU", "UAE", "SG"];
+const markets: CountryCode[] = ["US", "GB", "CA", "AU", "AE", "SG"];
 
 function ArrowCorner({ href, label }: { href: string; label: string }) {
   return (
@@ -24,7 +25,7 @@ export function TrustedGrowthSection() {
       <div className="section-shell">
         <Reveal>
           <h2 className="mx-auto max-w-5xl text-balance text-center text-3xl font-medium leading-tight tracking-normal text-foreground sm:text-4xl lg:text-[46px]">
-            SevenFold: The Digital Growth Engine for Ambitious Clinics
+            RankAndCare: The Digital Growth Engine for Ambitious Clinics
           </h2>
         </Reveal>
 
@@ -45,12 +46,8 @@ export function TrustedGrowthSection() {
                   </p>
                   <p>
                     With healthcare SEO, website care, reputation management and clinic AI
-                    automation, SevenFold gives teams a dependable partner for long-term patient
+                    automation, RankAndCare gives teams a dependable partner for long-term patient
                     acquisition.
-                  </p>
-                  <p>
-                    SevenFold has established itself as a trusted digital growth partner for
-                    clinics and healthcare businesses.
                   </p>
                 </div>
 
@@ -92,10 +89,10 @@ export function TrustedGrowthSection() {
               <div className="pointer-events-none absolute -bottom-12 right-10 size-48 rounded-full bg-rose-700/12" />
               <ArrowUpRight className="absolute right-7 top-7 size-6 text-white/55" />
               <div className="relative">
-                <p className="text-5xl font-semibold leading-none tracking-normal lg:text-[58px]">75M+</p>
+                <p className="text-5xl font-semibold leading-none tracking-normal lg:text-[58px]">24/7</p>
                 <p className="mt-4 max-w-md text-base font-medium leading-7 text-white/90">
-                  Views generated through consistent strategy, transparent processes and
-                  long-term execution.
+                  Website monitoring, backups and security checks, so your clinic site stays fast
+                  and online.
                 </p>
               </div>
             </div>
@@ -109,9 +106,9 @@ export function TrustedGrowthSection() {
                 {markets.map((market) => (
                   <span
                     key={market}
-                    className="flex size-12 items-center justify-center rounded-full border-2 border-white bg-white text-xs font-bold text-slate-700 shadow-sm"
+                    className="flex size-12 overflow-hidden rounded-full border-2 border-white bg-white shadow-sm"
                   >
-                    {market}
+                    <CountryFlag code={market} className="size-full" />
                   </span>
                 ))}
               </div>
@@ -130,7 +127,7 @@ export function TrustedGrowthSection() {
                   className="inline-flex h-11 items-center justify-center rounded-full border-[2px] px-6 text-sm font-semibold text-slate-950 [border-color:#0f172a] transition-colors hover:bg-white/40"
                   style={{ borderColor: "#0f172a" }}
                 >
-                  Our Reviews
+                  Sample Feedback
                 </Link>
               </div>
             </div>

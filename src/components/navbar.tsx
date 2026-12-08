@@ -33,9 +33,9 @@ export function Navbar() {
       >
         <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-normal text-foreground">
           <span className="flex size-8 items-center justify-center rounded-md bg-primary text-sm text-white shadow-lg shadow-blue-600/20">
-            S
+            R
           </span>
-          SEVENFOLD
+          RankAndCare
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">

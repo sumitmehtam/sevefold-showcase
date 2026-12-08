@@ -5,14 +5,12 @@ import { gsap } from "gsap";
 import {
   ArrowRight,
   ArrowUpRight,
-  Eye,
-  Heart,
-  Instagram,
+  CalendarCheck,
   Lightbulb,
+  MapPin,
   MessageCircle,
-  MoreVertical,
-  Play,
-  Send,
+  SearchCheck,
+  Star,
   Users,
   Zap,
 } from "lucide-react";
@@ -117,21 +115,21 @@ export function HeroSection() {
           <div className="grid items-start gap-5 sm:grid-cols-2 xl:grid-cols-[0.72fr_0.95fr_1.25fr_1.8fr] xl:gap-6">
             <div className="order-2 space-y-4 xl:order-none xl:pt-28">
               <div className="hero-float-card rounded-lg border border-blue-100 bg-white p-4 shadow-[0_22px_70px_rgba(15,23,42,0.08)]">
-                <div className="flex size-12 items-center justify-center rounded-md bg-amber-400 text-xl font-bold text-white">
-                  G
+                <div className="flex size-12 items-center justify-center rounded-md bg-amber-400 text-white">
+                  <MapPin className="size-6" />
                 </div>
                 <div className="mt-8">
-                  <h2 className="text-xl font-bold leading-tight text-foreground">Google Ads</h2>
+                  <h2 className="text-xl font-bold leading-tight text-foreground">Google Maps</h2>
                   <p className="mt-1 text-base font-medium leading-6 text-slate-500">
-                    High-converting leads
+                    Get found by nearby patients
                   </p>
                 </div>
                 <div className="relative mt-4 aspect-[1.55] overflow-hidden rounded-md bg-secondary">
                   <Image
-                    src={assetPath("/images/hero-doctor.png")}
-                    alt="Healthcare advertising campaign visual"
+                    src={assetPath("/images/hero/clinic-reception.jpg")}
+                    alt="Modern clinic reception desk"
                     fill
-                    className="object-cover object-[50%_22%]"
+                    className="object-cover object-center"
                     priority
                     sizes="(min-width: 1024px) 180px, 45vw"
                   />
@@ -145,59 +143,53 @@ export function HeroSection() {
             <div className="order-3 space-y-4 xl:order-none xl:mt-16">
               <div className="hero-float-card rounded-lg border border-blue-100 bg-white p-2.5 shadow-[0_22px_70px_rgba(15,23,42,0.09)]">
                 <div className="flex items-center gap-2 px-1.5 pb-2">
-                  <span className="flex size-7 items-center justify-center rounded-md bg-gradient-to-tr from-fuchsia-500 via-orange-400 to-amber-300 text-white">
-                    <Instagram className="size-4" />
+                  <span className="flex size-7 items-center justify-center rounded-md bg-emerald-500 text-white">
+                    <MessageCircle className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold leading-4 text-foreground">@healthclinic</p>
-                    <p className="truncate text-xs font-medium text-slate-500">Healthcare Marketing</p>
+                    <p className="truncate text-sm font-bold leading-4 text-foreground">Patient Follow-Up</p>
+                    <p className="truncate text-xs font-medium text-slate-500">Handled automatically</p>
                   </div>
-                  <MoreVertical className="size-5 text-slate-600" />
                 </div>
 
                 <div className="relative aspect-[0.76] overflow-hidden rounded-md bg-slate-100">
                   <Image
-                    src={assetPath("/images/hero-doctor.png")}
-                    alt="Short-form healthcare growth reel"
+                    src={assetPath("/images/hero/doctor-patient.jpg")}
+                    alt="Doctor speaking with a patient in a clinic"
                     fill
-                    className="object-cover object-[50%_18%]"
+                    className="object-cover object-[62%_center]"
                     priority
                     sizes="(min-width: 1024px) 240px, 90vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md bg-slate-950/55 px-2 py-1 text-xs font-bold text-white backdrop-blur">
-                    <Play className="size-3 fill-current" />
-                    Reel
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md bg-emerald-500/90 px-2 py-1 text-xs font-bold text-white backdrop-blur">
+                    <CalendarCheck className="size-3" />
+                    Booked
                   </span>
-                  <div className="absolute bottom-3 left-3 right-12">
-                    <p className="text-sm font-bold text-white">@healthclinic</p>
-                    <p className="text-xs font-medium text-white/85">Instagram Growth Strategy</p>
-                  </div>
-                  <div className="absolute bottom-4 right-3 grid gap-3 text-white">
-                    <Heart className="size-5 fill-current" />
-                    <MessageCircle className="size-5" />
-                    <Send className="size-5" />
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <p className="text-sm font-bold text-white">Inquiry to visit</p>
+                    <p className="text-xs font-medium text-white/85">Replies & reminders</p>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between px-2 pt-3">
-                  <div className="flex items-center gap-3 text-slate-950">
-                    <Heart className="size-5 fill-rose-500 text-rose-500" />
-                    <MessageCircle className="size-5" />
-                    <Send className="size-5" />
+                  <p className="text-sm font-bold text-slate-950">Review asked</p>
+                  <div className="flex gap-0.5 text-amber-400">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <Star key={index} className="size-4 fill-current" />
+                    ))}
                   </div>
-                  <p className="text-sm font-bold text-slate-950">127,432 likes</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="hero-float-card rounded-lg bg-indigo-100 p-4">
-                  <p className="text-sm font-bold text-indigo-600">↑ ₹50Cr+</p>
-                  <p className="mt-2 text-sm font-medium leading-5 text-slate-600">Revenue Driven</p>
+                  <p className="text-sm font-bold text-indigo-600">24/7</p>
+                  <p className="mt-2 text-sm font-medium leading-5 text-slate-600">Site Monitoring</p>
                 </div>
                 <div className="hero-float-card rounded-lg bg-orange-100 p-4">
-                  <p className="text-sm font-bold text-orange-600">↑ 3X</p>
-                  <p className="mt-2 text-sm font-medium leading-5 text-slate-600">ROI</p>
+                  <p className="text-sm font-bold text-orange-600">1 Team</p>
+                  <p className="mt-2 text-sm font-medium leading-5 text-slate-600">For Web, SEO & AI</p>
                 </div>
               </div>
             </div>
@@ -205,16 +197,16 @@ export function HeroSection() {
             <div className="hero-float-card order-1 relative overflow-hidden rounded-lg bg-slate-200 shadow-[0_24px_80px_rgba(15,23,42,0.14)] sm:col-span-2 xl:order-none xl:col-span-1">
               <div className="relative h-[520px] w-full sm:h-[560px]">
                 <Image
-                  src={assetPath("/images/hero-doctor.png")}
-                  alt="Clinic growth expert"
+                  src={assetPath("/images/hero/clinic-doctor.jpg")}
+                  alt="Doctor in a white coat holding a stethoscope"
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-[50%_30%]"
                   priority
                   sizes="(min-width: 1024px) 330px, 90vw"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950/55 via-slate-950/10 to-transparent" />
                 <p className="absolute bottom-5 left-4 right-4 text-center text-lg font-bold leading-tight text-white sm:text-xl xl:text-lg">
-                  Clinic Growth Expert
+                  Built for Doctors & Clinics
                 </p>
               </div>
             </div>
@@ -230,7 +222,7 @@ export function HeroSection() {
                     All-in-one Healthcare Agency
                   </h2>
                   <p className="mt-4 text-xs font-medium leading-5 text-slate-600">
-                    Ads, leads & growth system
+                    Website, SEO, reviews & automation
                   </p>
                 </div>
 
@@ -240,19 +232,19 @@ export function HeroSection() {
                     <Zap className="size-5 fill-current" />
                   </div>
                   <h2 className="mt-5 text-2xl font-bold leading-tight text-slate-950">
-                    AI-Powered Marketing
+                    AI Patient Follow-Up
                   </h2>
                   <p className="mt-4 text-xs font-medium leading-5 text-slate-600">
-                    Automation & Follow-ups
+                    WhatsApp, reminders & reviews
                   </p>
                 </div>
 
                 <div className="hero-float-card rounded-lg bg-sky-100 p-5">
                   <span className="flex size-11 items-center justify-center rounded-md bg-sky-200 text-sky-700">
-                    <Eye className="size-5" />
+                    <SearchCheck className="size-5" />
                   </span>
-                  <p className="mt-8 text-5xl font-bold leading-none text-slate-950">75M+</p>
-                  <p className="mt-3 text-lg font-bold leading-6 text-sky-700">Views Generated</p>
+                  <p className="mt-8 text-5xl font-bold leading-none text-slate-950">SEO</p>
+                  <p className="mt-3 text-lg font-bold leading-6 text-sky-700">Local & Technical</p>
                 </div>
               </div>
 
@@ -262,9 +254,9 @@ export function HeroSection() {
                     <Users className="size-5" />
                   </span>
                   <p className="mt-8 text-5xl font-bold leading-none text-slate-950">100+</p>
-                  <p className="mt-3 text-lg font-bold leading-6 text-slate-950">Brands Served</p>
+                  <p className="mt-3 text-lg font-bold leading-6 text-slate-950">Growth Systems Delivered</p>
                   <p className="mt-1 text-base font-medium leading-6 text-slate-600">
-                    Trusted by growing businesses
+                    Across SEO, website care and AI automation
                   </p>
                   <div className="mt-5 flex gap-1.5">
                     {["bg-orange-600", "bg-orange-500", "bg-orange-400", "bg-orange-300", "bg-orange-200"].map(

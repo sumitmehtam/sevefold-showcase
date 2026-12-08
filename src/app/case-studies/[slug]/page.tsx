@@ -68,6 +68,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-white/[0.78]">
               {study.client}
+              <span className="ml-2 text-sm text-white/60">· Illustrative example</span>
             </p>
           </Reveal>
 
@@ -119,7 +120,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <aside className="rounded-lg bg-slate-950 p-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] md:p-7">
               <p className="text-sm font-semibold uppercase tracking-normal text-white/[0.62]">Results</p>
               <h2 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-normal">
-                Growth we measured after launch
+                Example growth after launch
               </h2>
               <p className="mt-5 text-sm leading-7 text-white/[0.72]">{study.results}</p>
 

@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "SEVENFOLD",
-  url: "https://sevenfold.health",
+  name: "RankAndCare",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rankandcare.com",
   description:
     "Website maintenance, healthcare SEO, Google Business Profile optimization and AI automation for doctors, clinics and healthcare businesses.",
-  phone: "+1-000-000-0000",
-  email: "hello@sevenfold.health",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@rankandcare.com",
+  linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
 };
+
+export const markets = [
+  "United States",
+  "United Kingdom",
+  "Canada",
+  "Australia",
+  "United Arab Emirates",
+  "Singapore",
+];
 
 export function pageMetadata({
   title,
@@ -64,14 +73,13 @@ export function organizationSchema() {
       "Google Business Profile Optimization",
       "Reputation Management",
     ],
-    areaServed: "United States",
+    areaServed: markets,
     audience: {
       "@type": "Audience",
       audienceType: "Doctors, clinics, hospitals and healthcare practices",
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: siteConfig.phone,
       email: siteConfig.email,
       contactType: "sales",
     },

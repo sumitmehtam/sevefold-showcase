@@ -9,7 +9,7 @@ function env_value(string $key, string $default = ''): string
 }
 
 define('APP_ENV', env_value('APP_ENV', 'production'));
-define('APP_URL', env_value('APP_URL', 'https://sevenfold.health'));
+define('APP_URL', env_value('APP_URL', 'https://rankandcare.com'));
 define('CORS_ORIGIN', env_value('CORS_ORIGIN', APP_URL));
 define('API_ADMIN_TOKEN', env_value('API_ADMIN_TOKEN', 'change-this-token'));
 

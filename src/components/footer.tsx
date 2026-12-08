@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Linkedin, Mail, Send } from "lucide-react";
+import { ArrowRight, Linkedin, Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { services } from "@/lib/data";
+import { siteConfig } from "@/lib/seo";
 
 export function Footer() {
   return (
@@ -12,19 +12,25 @@ export function Footer() {
         <div className="flex flex-col gap-4">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold text-foreground">
             <span className="flex size-8 items-center justify-center rounded-md bg-primary text-sm text-white">
-              S
+              R
             </span>
-            SEVENFOLD
+            RankAndCare
           </Link>
           <p className="max-w-sm text-sm leading-6 text-muted-foreground">
             Digital growth partner for doctors, clinics and healthcare businesses.
           </p>
           <div className="flex gap-2">
-            <Button size="icon" variant="outline" aria-label="LinkedIn">
-              <Linkedin />
-            </Button>
-            <Button size="icon" variant="outline" aria-label="Email">
-              <Mail />
+            {siteConfig.linkedinUrl ? (
+              <Button asChild size="icon" variant="outline">
+                <a href={siteConfig.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <Linkedin />
+                </a>
+              </Button>
+            ) : null}
+            <Button asChild size="icon" variant="outline">
+              <a href={`mailto:${siteConfig.email}`} aria-label={`Email ${siteConfig.email}`}>
+                <Mail />
+              </a>
             </Button>
           </div>
         </div>
@@ -55,21 +61,24 @@ export function Footer() {
           ))}
         </div>
 
-        <form className="flex flex-col gap-3">
-          <h3 className="text-sm font-semibold">Newsletter</h3>
+        <div className="flex flex-col items-start gap-3">
+          <h3 className="text-sm font-semibold">Talk to Us</h3>
           <p className="text-sm leading-6 text-muted-foreground">
-            Monthly notes on healthcare SEO, automation and clinic growth systems.
+            Get a free review of your clinic&apos;s website, Google profile and patient follow-up.
           </p>
-          <div className="flex gap-2">
-            <Input aria-label="Email" placeholder="you@clinic.com" type="email" />
-            <Button aria-label="Subscribe" size="icon">
-              <Send />
-            </Button>
-          </div>
-        </form>
+          <Button asChild size="sm">
+            <Link href="/contact">
+              Book Free Consultation
+              <ArrowRight />
+            </Link>
+          </Button>
+          <a className="text-sm text-muted-foreground hover:text-primary" href={`mailto:${siteConfig.email}`}>
+            {siteConfig.email}
+          </a>
+        </div>
       </div>
       <div className="section-shell flex flex-col justify-between gap-3 border-t border-border py-6 text-xs text-muted-foreground sm:flex-row">
-        <p>© {new Date().getFullYear()} SEVENFOLD. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} RankAndCare. All rights reserved.</p>
         <p>Built for healthcare growth teams.</p>
       </div>
     </footer>

@@ -10,6 +10,10 @@ import { Switch } from "@/components/ui/switch";
 import { pricingPlans } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
+const maxAnnualSaving = Math.max(
+  ...pricingPlans.map((plan) => Math.floor((1 - plan.annual / plan.monthly) * 100)),
+);
+
 export function PricingSection() {
   const [annual, setAnnual] = useState(true);
 
@@ -28,7 +32,7 @@ export function PricingSection() {
           <Switch checked={annual} onCheckedChange={setAnnual} aria-label="Toggle annual billing" />
           <span className={cn("text-sm font-semibold", annual && "text-primary")}>Annual</span>
           <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">
-            Save 18%
+            Save up to {maxAnnualSaving}%
           </span>
         </div>
 

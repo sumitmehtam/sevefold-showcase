@@ -7,7 +7,7 @@ $admin = current_admin();
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($pageTitle ?? 'Admin') ?> | SevenFold</title>
+  <title><?= e($pageTitle ?? 'Admin') ?> | RankAndCare</title>
   <style>
     :root { --blue:#2563eb; --navy:#0f172a; --muted:#475569; --line:#dbe5f0; --soft:#eff6ff; --success:#10b981; }
     * { box-sizing: border-box; }
@@ -51,7 +51,7 @@ $admin = current_admin();
 <?php if ($admin): ?>
 <div class="shell">
   <aside class="sidebar">
-    <a class="brand" href="/admin/index.php"><span class="mark">S</span> SEVENFOLD</a>
+    <a class="brand" href="/admin/index.php"><span class="mark">R</span> RankAndCare</a>
     <nav class="nav">
       <a href="/admin/index.php">Dashboard</a>
       <a href="/admin/leads.php">Leads</a>

@@ -12,8 +12,8 @@ export function TestimonialsSection() {
       <div className="section-shell">
         <Reveal>
           <SectionHeading
-            title="Trusted by Doctors, Clinics and Healthcare Operators"
-            description="A quieter, sharper growth partner for teams who need execution more than noise."
+            title="What Working With Us Feels Like"
+            description="Sample feedback showing the experience we aim to deliver. Names and quotes are illustrative until real client reviews are added."
           />
         </Reveal>
       </div>

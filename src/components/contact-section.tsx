@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { siteConfig } from "@/lib/seo";
 
 const services = [
   "Website Maintenance",
@@ -48,11 +49,23 @@ export function ContactSection() {
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
       if (!apiBase) {
-        await new Promise((resolve) => setTimeout(resolve, 700));
+        const field = (name: string) => String(data.get(name) ?? "").trim();
+        const subject = `Free consultation request: ${field("clinic_name")}`;
+        const body = [
+          `Name: ${field("name")}`,
+          `Clinic: ${field("clinic_name")}`,
+          `Email: ${field("email")}`,
+          `Phone: ${field("phone")}`,
+          `Service: ${service || "Not sure yet"}`,
+          "",
+          field("message"),
+        ].join("\n");
+
+        window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         setStatus("success");
-        setMessage("Thanks. Your consultation request is ready to send once the PHP API URL is configured.");
-        form.reset();
-        setService("");
+        setMessage(
+          `Your email app should open with your request filled in. Press send and we will get back to you. You can also email us at ${siteConfig.email}.`,
+        );
         return;
       }
 

@@ -66,12 +66,12 @@ CREATE TABLE IF NOT EXISTS faqs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO admins (name, email, password)
-VALUES ('SevenFold Admin', 'admin@sevenfold.health', '$2y$12$6oyO4EXTrrkjyvV79rdo0OKEElsl11XFFT60zRPey2b9ldQcaNqrW')
+VALUES ('RankAndCare Admin', 'admin@rankandcare.com', '$2y$12$6oyO4EXTrrkjyvV79rdo0OKEElsl11XFFT60zRPey2b9ldQcaNqrW')
 ON DUPLICATE KEY UPDATE email = email;
 
 INSERT INTO faqs (question, answer)
 VALUES
-('How is healthcare SEO different from normal SEO?', 'Healthcare SEO has stricter trust, accuracy and local-intent requirements. SevenFold builds technical, local and content systems around patient search behavior.'),
-('Can you maintain an existing clinic website?', 'Yes. SevenFold can manage updates, backups, monitoring, speed improvements and content changes for an existing clinic website.'),
-('What AI automations are safest for clinics?', 'SevenFold focuses on operational workflows such as reminders, lead follow-up, routing and review requests.')
+('How is healthcare SEO different from normal SEO?', 'Healthcare SEO has stricter trust, accuracy and local-intent requirements. RankAndCare builds technical, local and content systems around patient search behavior.'),
+('Can you maintain an existing clinic website?', 'Yes. RankAndCare can manage updates, backups, monitoring, speed improvements and content changes for an existing clinic website.'),
+('What AI automations are safest for clinics?', 'RankAndCare focuses on operational workflows such as reminders, lead follow-up, routing and review requests.')
 ON DUPLICATE KEY UPDATE question = question;

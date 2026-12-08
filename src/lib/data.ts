@@ -1,5 +1,4 @@
 import {
-  Activity,
   BellRing,
   Bot,
   Building2,
@@ -116,8 +115,8 @@ export const caseStudies = [
     trafficGrowth: 164,
     keywordGrowth: 118,
     leadGrowth: 72,
-    image: "/images/case-studies/multispecialty-clinic.svg",
-    imageAlt: "Modern multi-specialty clinic exterior",
+    image: "/images/case-studies/multispecialty-clinic.jpg",
+    imageAlt: "Multi-specialty clinic lobby and reception",
   },
   {
     title: "AI Follow-Up System for Dental Practice",
@@ -135,8 +134,8 @@ export const caseStudies = [
     trafficGrowth: 96,
     keywordGrowth: 61,
     leadGrowth: 138,
-    image: "/images/case-studies/dental-practice.svg",
-    imageAlt: "Bright dental clinic treatment room",
+    image: "/images/case-studies/dental-practice.jpg",
+    imageAlt: "Modern dental clinic treatment room",
   },
   {
     title: "Website Care for Hospital Department",
@@ -154,8 +153,8 @@ export const caseStudies = [
     trafficGrowth: 82,
     keywordGrowth: 47,
     leadGrowth: 54,
-    image: "/images/case-studies/cardiology-center.svg",
-    imageAlt: "Cardiology center reception and diagnostic area",
+    image: "/images/case-studies/cardiology-center.jpg",
+    imageAlt: "Clinician holding a heart-shaped stethoscope",
   },
   {
     title: "Review Recovery for Dermatology Clinic",
@@ -173,8 +172,8 @@ export const caseStudies = [
     trafficGrowth: 57,
     keywordGrowth: 39,
     leadGrowth: 84,
-    image: "/images/case-studies/dermatology-suite.svg",
-    imageAlt: "Polished dermatology clinic treatment suite",
+    image: "/images/case-studies/dermatology-suite.jpg",
+    imageAlt: "Dermatology consultation in a clinic treatment room",
   },
   {
     title: "Google Business Profile Growth for Pediatric Clinic",
@@ -192,25 +191,42 @@ export const caseStudies = [
     trafficGrowth: 121,
     keywordGrowth: 86,
     leadGrowth: 64,
-    image: "/images/case-studies/pediatric-clinic.svg",
-    imageAlt: "Friendly pediatric clinic waiting area",
+    image: "/images/case-studies/pediatric-clinic.jpg",
+    imageAlt: "Pediatrician examining a baby with a parent",
   },
 ];
 
 export const automationSteps = [
-  { label: "Patient Inquiry", icon: MessageSquareText },
-  { label: "AI Agent", icon: Bot },
-  { label: "WhatsApp Follow Up", icon: MessageCircle },
-  { label: "Appointment Booked", icon: CalendarCheck },
-  { label: "Review Request", icon: BellRing },
-  { label: "Google Review", icon: Star },
-];
-
-export const liveActivity = [
-  { label: "New cardiology inquiry qualified", time: "18s ago", icon: Activity },
-  { label: "WhatsApp follow-up delivered", time: "42s ago", icon: MessageCircle },
-  { label: "Appointment reminder sent", time: "2m ago", icon: BellRing },
-  { label: "Review request queued", time: "6m ago", icon: Star },
+  {
+    label: "Patient Inquiry",
+    description: "Website forms, calls, WhatsApp and Google messages are captured the moment they arrive.",
+    icon: MessageSquareText,
+  },
+  {
+    label: "AI Agent Replies",
+    description: "An AI assistant answers common questions in seconds and qualifies the patient.",
+    icon: Bot,
+  },
+  {
+    label: "WhatsApp Follow-Up",
+    description: "Friendly, timely follow-ups make sure no inquiry goes cold.",
+    icon: MessageCircle,
+  },
+  {
+    label: "Appointment Booked",
+    description: "Patients pick a slot and get confirmations and reminders automatically.",
+    icon: CalendarCheck,
+  },
+  {
+    label: "Review Request",
+    description: "After the visit, a polite review request goes out at the right moment.",
+    icon: BellRing,
+  },
+  {
+    label: "Google Review",
+    description: "Happy patients leave reviews that help the next patient choose you.",
+    icon: Star,
+  },
 ];
 
 export const pricingPlans = [
@@ -262,7 +278,7 @@ export const testimonials = [
     designation: "Clinic Director",
     company: "Northline Medical Group",
     review:
-      "SevenFold gave us the kind of clarity we needed: better rankings, faster patient follow-up and clean monthly reporting.",
+      "RankAndCare gave us the kind of clarity we needed: better rankings, faster patient follow-up and clean monthly reporting.",
   },
   {
     name: "Dr. Aaron Patel",
@@ -291,7 +307,7 @@ export const faqs = [
   {
     question: "How is healthcare SEO different from normal SEO?",
     answer:
-      "Healthcare SEO has stricter trust, accuracy and local-intent requirements. SevenFold builds technical, local and content systems around patient search behavior, practice credibility and service-line discoverability.",
+      "Healthcare SEO has stricter trust, accuracy and local-intent requirements. RankAndCare builds technical, local and content systems around patient search behavior, practice credibility and service-line discoverability.",
   },
   {
     question: "Can you maintain an existing clinic website?",
@@ -309,9 +325,9 @@ export const faqs = [
       "Yes. We optimize profiles, service categories, posts, review signals and local landing pages to improve maps visibility and lead quality.",
   },
   {
-    question: "Can the contact form store leads in MySQL?",
+    question: "How quickly will we see results?",
     answer:
-      "Yes. The included PHP API validates submissions and stores leads in the MySQL `leads` table using prepared statements.",
+      "Website care and patient follow-up automation start working within the first few weeks. SEO and Google Business Profile gains build over several months, and we report progress every month so you can see what is changing.",
   },
 ];
 

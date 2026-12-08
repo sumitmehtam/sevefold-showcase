@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Book a free consultation with SevenFold for healthcare SEO, website maintenance and AI automation.",
+  description: "Book a free consultation with RankAndCare for healthcare SEO, website maintenance and AI automation.",
   path: "/contact",
 });
 
