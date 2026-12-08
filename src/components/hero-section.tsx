@@ -9,7 +9,6 @@ import {
   Lightbulb,
   MapPin,
   MessageCircle,
-  SearchCheck,
   Star,
   Users,
   Zap,
@@ -197,10 +196,10 @@ export function HeroSection() {
             <div className="hero-float-card order-1 relative overflow-hidden rounded-lg bg-slate-200 shadow-[0_24px_80px_rgba(15,23,42,0.14)] sm:col-span-2 xl:order-none xl:col-span-1">
               <div className="relative h-[520px] w-full sm:h-[560px]">
                 <Image
-                  src={assetPath("/images/hero/clinic-doctor.jpg")}
-                  alt="Doctor in a white coat holding a stethoscope"
+                  src={assetPath("/images/hero/clinic-room.jpg")}
+                  alt="Bright, modern clinic patient room"
                   fill
-                  className="object-cover object-[50%_30%]"
+                  className="object-cover object-[45%_center]"
                   priority
                   sizes="(min-width: 1024px) 330px, 90vw"
                 />
@@ -239,13 +238,6 @@ export function HeroSection() {
                   </p>
                 </div>
 
-                <div className="hero-float-card rounded-lg bg-sky-100 p-5">
-                  <span className="flex size-11 items-center justify-center rounded-md bg-sky-200 text-sky-700">
-                    <SearchCheck className="size-5" />
-                  </span>
-                  <p className="mt-8 text-5xl font-bold leading-none text-slate-950">SEO</p>
-                  <p className="mt-3 text-lg font-bold leading-6 text-sky-700">Local & Technical</p>
-                </div>
               </div>
 
               <div className="xl:w-[190px] xl:pt-28">
