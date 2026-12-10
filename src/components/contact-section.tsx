@@ -19,6 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { siteConfig } from "@/lib/seo";
 
 const services = [
+  "New Website Build",
   "Website Maintenance",
   "Healthcare SEO",
   "Local SEO",

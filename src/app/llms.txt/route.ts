@@ -1,4 +1,9 @@
-import { caseStudies, faqs, servicePageContent } from "@/lib/data";
+import {
+  caseStudies,
+  faqs,
+  pricingPlans,
+  servicePageContent,
+} from "@/lib/data";
 import { markets, siteConfig } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -12,7 +17,16 @@ export function GET() {
   const studies = caseStudies
     .map((c) => `- [${c.title}](${url}/case-studies/${c.slug})`)
     .join("\n");
-  const questions = faqs.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n");
+  const money = (amount: number) => amount.toLocaleString("en-US");
+  const plans = pricingPlans
+    .map((p) => {
+      const from = "startingFrom" in p && p.startingFrom ? "from " : "";
+      return `- ${p.name}: ${from}$${money(p.monthly)} USD/mo billed monthly, or ${from}$${money(p.annual)} USD/mo billed annually`;
+    })
+    .join("\n");
+  const questions = faqs
+    .map((f) => `### ${f.question}\n\n${f.answer}`)
+    .join("\n\n");
 
   const body = `# ${siteConfig.name}
 
@@ -25,6 +39,10 @@ Contact: ${siteConfig.email} or ${url}/contact
 ## Services
 
 ${services}
+
+## Pricing (all prices in US dollars)
+
+${plans}
 
 ## Case studies
 

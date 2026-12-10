@@ -232,8 +232,8 @@ export const automationSteps = [
 export const pricingPlans = [
   {
     name: "Starter",
-    monthly: 799,
-    annual: 649,
+    monthly: 249,
+    annual: 204,
     description: "For practices that need reliable website care and local visibility basics.",
     features: [
       "Website maintenance",
@@ -245,8 +245,8 @@ export const pricingPlans = [
   },
   {
     name: "Growth",
-    monthly: 1499,
-    annual: 1249,
+    monthly: 899,
+    annual: 737,
     description: "For clinics ready to grow organic demand and automate patient follow-up.",
     features: [
       "Everything in Starter",
@@ -259,8 +259,9 @@ export const pricingPlans = [
   },
   {
     name: "Scale",
-    monthly: 2999,
-    annual: 2499,
+    monthly: 1999,
+    annual: 1639,
+    startingFrom: true,
     description: "For multi-location practices and healthcare groups with complex growth needs.",
     features: [
       "Everything in Growth",
