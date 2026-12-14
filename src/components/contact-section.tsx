@@ -48,9 +48,44 @@ export function ContactSection() {
     data.set("service", service);
 
     try {
+      const field = (name: string) => String(data.get(name) ?? "").trim();
+
+      if (siteConfig.web3formsKey) {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: siteConfig.web3formsKey,
+            subject: `New consultation request: ${field("clinic_name")}`,
+            from_name: `${siteConfig.name} website`,
+            replyto: field("email"),
+            botcheck: field("botcheck"),
+            name: field("name"),
+            clinic_name: field("clinic_name"),
+            email: field("email"),
+            phone: field("phone"),
+            service: service || "Not sure yet",
+            message: field("message"),
+          }),
+        });
+
+        const result = (await response.json().catch(() => ({}))) as { success?: boolean; message?: string };
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            `We couldn't send your request. Please try again or email us at ${siteConfig.email}.`,
+          );
+        }
+
+        setStatus("success");
+        setMessage("Thanks. Your consultation request has been received. We will contact you shortly.");
+        form.reset();
+        setService("");
+        return;
+      }
+
       const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
       if (!apiBase) {
-        const field = (name: string) => String(data.get(name) ?? "").trim();
         const subject = `Free consultation request: ${field("clinic_name")}`;
         const body = [
           `Name: ${field("name")}`,
@@ -112,6 +147,14 @@ export function ContactSection() {
 
         <Reveal delay={0.08}>
           <form onSubmit={onSubmit} className="glass-panel rounded-xl p-5 sm:p-6">
+            <input
+              type="checkbox"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Name">
                 <Input name="name" required placeholder="Dr. Maya Sen" />

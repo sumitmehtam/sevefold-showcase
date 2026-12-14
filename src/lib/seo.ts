@@ -9,6 +9,8 @@ export const siteConfig = {
     "Website maintenance, healthcare SEO, Google Business Profile optimization and AI automation for doctors, clinics and healthcare businesses.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@rankandcare.com",
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  // Web3Forms access keys are public by design (they only allow sending to the inbox they were created for).
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
 };
 
 export const markets = [
