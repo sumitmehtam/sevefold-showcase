@@ -50,38 +50,38 @@ export function ContactSection() {
     try {
       const field = (name: string) => String(data.get(name) ?? "").trim();
 
-      if (siteConfig.web3formsKey) {
-        const response = await fetch("https://api.web3forms.com/submit", {
+      const contactApi = process.env.NEXT_PUBLIC_CONTACT_API;
+      if (contactApi) {
+        const response = await fetch(contactApi, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            access_key: siteConfig.web3formsKey,
-            subject: `New consultation request: ${field("clinic_name")}`,
-            from_name: `${siteConfig.name} website`,
-            replyto: field("email"),
-            botcheck: field("botcheck"),
             name: field("name"),
             clinic_name: field("clinic_name"),
             email: field("email"),
             phone: field("phone"),
             service: service || "Not sure yet",
             message: field("message"),
+            botcheck: field("botcheck"),
           }),
         });
 
-        const result = (await response.json().catch(() => ({}))) as { success?: boolean; message?: string };
+        // 503 means the mail server isn't configured: fall through to the mailto fallback below.
+        if (response.status !== 503) {
+          const result = (await response.json().catch(() => ({}))) as { message?: string };
 
-        if (!response.ok || !result.success) {
-          throw new Error(
-            `We couldn't send your request. Please try again or email us at ${siteConfig.email}.`,
-          );
+          if (!response.ok) {
+            throw new Error(
+              `${result.message || "We couldn't send your request."} You can also email us at ${siteConfig.email}.`,
+            );
+          }
+
+          setStatus("success");
+          setMessage(result.message || "Thanks. Your consultation request has been received.");
+          form.reset();
+          setService("");
+          return;
         }
-
-        setStatus("success");
-        setMessage("Thanks. Your consultation request has been received. We will contact you shortly.");
-        form.reset();
-        setService("");
-        return;
       }
 
       const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
