@@ -17,7 +17,6 @@ export function WhySection() {
               alt="Bright, modern clinic waiting room"
               fill
               className="object-cover object-center"
-              priority
               sizes="(min-width: 1024px) 520px, 90vw"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent p-6 pt-28">

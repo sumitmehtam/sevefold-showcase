@@ -9,6 +9,14 @@ export const siteConfig = {
     "Website maintenance, healthcare SEO, Google Business Profile optimization and AI automation for doctors, clinics and healthcare businesses.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@rankandcare.com",
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  // Public profiles (LinkedIn, Google Business Profile, directories) that
+  // confirm this is the same business. Comma-separated in NEXT_PUBLIC_SAME_AS.
+  sameAs: [
+    process.env.NEXT_PUBLIC_LINKEDIN_URL,
+    ...(process.env.NEXT_PUBLIC_SAME_AS || "").split(","),
+  ]
+    .map((link) => (link || "").trim())
+    .filter((link, index, all) => link.startsWith("https://") && all.indexOf(link) === index),
 };
 
 export const markets = [
@@ -64,9 +72,11 @@ export function pageMetadata({
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: `${siteConfig.url}/og-image.png`,
     description: siteConfig.description,
     serviceType: [
       "Healthcare SEO",
@@ -82,7 +92,7 @@ export function organizationSchema() {
     },
     image: `${siteConfig.url}/og-image.png`,
     email: siteConfig.email,
-    ...(siteConfig.linkedinUrl ? { sameAs: [siteConfig.linkedinUrl] } : {}),
+    ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
     contactPoint: {
       "@type": "ContactPoint",
       email: siteConfig.email,

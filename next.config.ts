@@ -21,8 +21,31 @@ const nextConfig: NextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    unoptimized: true,
+    // On the Hostinger server, let next/image resize images per device. A
+    // static export has no server to do that, so it serves the originals.
+    unoptimized: staticExport,
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  ...(staticExport
+    ? {}
+    : {
+        async headers() {
+          return [
+            {
+              // Point AI agents at the Markdown summary of the site.
+              source: "/",
+              headers: [
+                { key: "Link", value: '</llms.txt>; rel="alternate"; type="text/markdown"; title="llms.txt"' },
+                { key: "Vary", value: "Accept" },
+              ],
+            },
+            {
+              source: "/images/:path*",
+              headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;

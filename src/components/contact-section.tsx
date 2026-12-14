@@ -33,6 +33,15 @@ const services = [
 
 type Status = "idle" | "loading" | "success" | "error";
 
+// WebMCP annotations: let AI agents in the browser discover this form as a tool.
+// Spread as plain attributes because they are not in React's DOM types yet.
+const webmcpForm = {
+  toolname: "book_free_consultation",
+  tooldescription:
+    "Request a free clinic growth consultation from RankAndCare (healthcare SEO, website maintenance, Google Business Profile, AI automation). The team replies by email.",
+} as Record<string, string>;
+const describe = (text: string) => ({ toolparamdescription: text }) as Record<string, string>;
+
 export function ContactSection() {
   const [service, setService] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -146,7 +155,7 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <form onSubmit={onSubmit} className="glass-panel rounded-xl p-5 sm:p-6">
+          <form onSubmit={onSubmit} className="glass-panel rounded-xl p-5 sm:p-6" {...webmcpForm}>
             <input
               type="checkbox"
               name="botcheck"
@@ -157,16 +166,16 @@ export function ContactSection() {
             />
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Name">
-                <Input name="name" required placeholder="Dr. Maya Sen" />
+                <Input name="name" required placeholder="Dr. Maya Sen" {...describe("Full name of the person asking")} />
               </Field>
               <Field label="Clinic Name">
-                <Input name="clinic_name" required placeholder="Northline Medical Group" />
+                <Input name="clinic_name" required placeholder="Northline Medical Group" {...describe("Name of the clinic or practice")} />
               </Field>
               <Field label="Email">
-                <Input name="email" required type="email" placeholder="doctor@clinic.com" />
+                <Input name="email" required type="email" placeholder="doctor@clinic.com" {...describe("Email address for the reply")} />
               </Field>
               <Field label="Phone">
-                <Input name="phone" required type="tel" placeholder="+1 555 012 4567" />
+                <Input name="phone" required type="tel" placeholder="+1 555 012 4567" {...describe("Phone number with country code")} />
               </Field>
               <Field label="Service" className="sm:col-span-2">
                 <Select value={service} onValueChange={setService} required>
@@ -185,7 +194,12 @@ export function ContactSection() {
                 </Select>
               </Field>
               <Field label="Message" className="sm:col-span-2">
-                <Textarea name="message" required placeholder="Tell us about your clinic growth goals." />
+                <Textarea
+                  name="message"
+                  required
+                  placeholder="Tell us about your clinic growth goals."
+                  {...describe("What the clinic needs help with")}
+                />
               </Field>
             </div>
 

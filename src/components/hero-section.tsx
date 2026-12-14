@@ -197,7 +197,7 @@ export function HeroSection() {
                   <p className="mt-2 text-sm font-medium leading-5 text-slate-600">Site Monitoring</p>
                 </div>
                 <div className="hero-float-card rounded-lg bg-orange-100 p-4">
-                  <p className="text-sm font-bold text-orange-600">1 Team</p>
+                  <p className="text-sm font-bold text-orange-800">1 Team</p>
                   <p className="mt-2 text-sm font-medium leading-5 text-slate-600">For Web, SEO & AI</p>
                 </div>
               </div>

@@ -6,8 +6,11 @@ import { siteConfig } from "@/lib/seo";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Built as a static file, so this is the date of the last deploy.
+  const lastModified = new Date();
   const page = (path: string, priority: number) => ({
     url: `${siteConfig.url}${path}`,
+    lastModified,
     changeFrequency: "monthly" as const,
     priority,
   });

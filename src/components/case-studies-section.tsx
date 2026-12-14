@@ -70,7 +70,6 @@ export function CaseStudiesSection() {
                     alt={study.imageAlt}
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     fill
-                    priority={index < 3}
                     sizes="(min-width: 1280px) 31rem, (min-width: 768px) 28rem, 82vw"
                     src={assetPath(study.image)}
                   />
