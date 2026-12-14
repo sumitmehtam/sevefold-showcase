@@ -29,10 +29,19 @@ export function HeroSection() {
   const rotateX = useTransform(smoothY, [0, 1], [5, -5]);
   const rotateY = useTransform(smoothX, [0, 1], [-7, 7]);
 
+  // The 3D tilt follows the mouse; skip the work on touch screens.
+  const finePointer = useRef(false);
+
   useEffect(() => {
+    finePointer.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!rootRef.current) return;
 
-    const ctx = gsap.context(() => {
+    // The headline reveal and the endless float keep the main thread busy
+    // while the hero image is painting, which delays it on phones (mobile
+    // LCP). Run them only on large screens for people who have not asked
+    // for reduced motion; phones show the hero at once.
+    const mm = gsap.matchMedia(rootRef);
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.from(".hero-word", {
         y: 32,
         opacity: 0,
@@ -40,14 +49,6 @@ export function HeroSection() {
         stagger: 0.035,
         ease: "power3.out",
       });
-
-    }, rootRef);
-
-    // The endless float repaints the shadowed cards every frame, which
-    // blocks the main thread on phones. Run it only on large screens
-    // for people who have not asked for reduced motion.
-    const mm = gsap.matchMedia(rootRef);
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.to(".hero-float-card", {
         y: -10,
         duration: 2.8,
@@ -60,7 +61,6 @@ export function HeroSection() {
 
     return () => {
       mm.revert();
-      ctx.revert();
     };
   }, []);
 
@@ -74,6 +74,7 @@ export function HeroSection() {
       ref={rootRef}
       className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f8fbff_100%)] pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24"
       onMouseMove={(event) => {
+        if (!finePointer.current) return;
         const rect = event.currentTarget.getBoundingClientRect();
         mouseX.set((event.clientX - rect.left) / rect.width);
         mouseY.set((event.clientY - rect.top) / rect.height);
@@ -211,6 +212,7 @@ export function HeroSection() {
                   fill
                   className="object-cover object-[45%_center]"
                   priority
+                  fetchPriority="high"
                   sizes="(min-width: 1024px) 330px, 90vw"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950/55 via-slate-950/10 to-transparent" />

@@ -9,6 +9,15 @@ export const siteConfig = {
     "Website maintenance, healthcare SEO, Google Business Profile optimization and AI automation for doctors, clinics and healthcare businesses.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@rankandcare.com",
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  // Public business details for the structured data. Leave unset to omit.
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+  address: {
+    streetAddress: process.env.NEXT_PUBLIC_ADDRESS_STREET || "",
+    addressLocality: process.env.NEXT_PUBLIC_ADDRESS_CITY || "",
+    addressRegion: process.env.NEXT_PUBLIC_ADDRESS_REGION || "",
+    postalCode: process.env.NEXT_PUBLIC_ADDRESS_POSTAL_CODE || "",
+    addressCountry: process.env.NEXT_PUBLIC_ADDRESS_COUNTRY || "",
+  },
   // Public profiles (LinkedIn, Google Business Profile, directories) that
   // confirm this is the same business. Comma-separated in NEXT_PUBLIC_SAME_AS.
   sameAs: [
@@ -92,10 +101,20 @@ export function organizationSchema() {
     },
     image: `${siteConfig.url}/og-image.png`,
     email: siteConfig.email,
+    ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
+    ...(siteConfig.address.addressLocality || siteConfig.address.addressCountry
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            ...Object.fromEntries(Object.entries(siteConfig.address).filter(([, value]) => value)),
+          },
+        }
+      : {}),
     ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
     contactPoint: {
       "@type": "ContactPoint",
       email: siteConfig.email,
+      ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
       contactType: "sales",
     },
   };

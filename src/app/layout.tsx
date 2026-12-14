@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { WebMcpTools } from "@/components/webmcp-tools";
 import { assetPath } from "@/lib/assets";
 import { organizationSchema, siteConfig, websiteSchema } from "@/lib/seo";
 
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ScrollProgress />
         <Navbar />
         <main>{children}</main>
+        <WebMcpTools />
         <Footer />
       </body>
     </html>
